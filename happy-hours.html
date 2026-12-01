@@ -24,7 +24,31 @@
       <p>Five spots with drink and food specials, with their hours and addresses.</p>
       <img id="dis-image" src="images/Black-bear.jpg" alt="The Black Bear" width="375">
     </section>
+  
+<section class="hh-form">
+  <h2>Find a Happy Hour</h2>
+  <p>Select a day to find happy hour spots in Hoboken.</p>
 
+  <form id="happy-hour-form">
+    <label for="day">Select a day:</label>
+
+    <select id="day" name="day" required>
+      <option value="">Choose a day</option>
+      <option value="Monday">Monday</option>
+      <option value="Tuesday">Tuesday</option>
+      <option value="Wednesday">Wednesday</option>
+      <option value="Thursday">Thursday</option>
+      <option value="Friday">Friday</option>
+      <option value="Saturday">Saturday</option>
+      <option value="Sunday">Sunday</option>
+    </select>
+
+    <button type="submit">Find Happy Hours</button>
+  </form>
+
+  <p id="hh-result" aria-live="polite"></p>
+</section>
+    
     <ul class="hh-grid">
       <li class="hh-card">
         <h3><a href="https://www.thelolahoboken.com/" target="_blank" rel="noopener">The LOLA - Waterfront Restaurant &amp; Lounge</a></h3>
