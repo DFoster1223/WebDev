@@ -138,3 +138,26 @@ function initializeFavoritesPage() {
 
 initializeCafePage();
 initializeFavoritesPage();
+// Happy Hour Finder Form
+const happyHourForm = document.getElementById("happy-hour-form");
+
+if (happyHourForm) {
+  happyHourForm.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const day = document.getElementById("day").value;
+    const result = document.getElementById("hh-result");
+
+    const happyHours = {
+      Monday: "Dear Maud, The Madison Bar & Grill",
+      Tuesday: "Dear Maud, Belo Bar and Kitchen, The Madison Bar & Grill, With Love, Valentina",
+      Wednesday: "Dear Maud, Belo Bar and Kitchen, The Madison Bar & Grill, With Love, Valentina",
+      Thursday: "The LOLA, Dear Maud, Belo Bar and Kitchen, The Madison Bar & Grill, With Love, Valentina",
+      Friday: "The LOLA, Dear Maud, Belo Bar and Kitchen, The Madison Bar & Grill",
+      Saturday: "Belo Bar and Kitchen",
+      Sunday: "The LOLA, Belo Bar and Kitchen, With Love, Valentina"
+    };
+
+    result.textContent = "Happy hour spots for " + day + ": " + happyHours[day];
+  });
+}
