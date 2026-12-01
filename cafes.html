@@ -30,43 +30,49 @@
     </form>
 </div>
 
-<table>
-    <tr>
-        <th>Cafe Name</th>
-        <th>Location</th>
-        <th>Busy Hours</th>
-    </tr>
-
-    <tr>
-        <td>Hidden Grounds Chai & Coffee House</td>
-        <td>700 Garden St, Hoboken, NJ 07030</td>
-        <td>9:00 AM - 11:00 AM</td>
-    </tr>
-
-    <tr>
-        <td>Black Rail Coffee</td>
-        <td>800 Jackson Street, Hoboken, NJ 07030</td>
-        <td>8:00 AM - 11:00 AM & 2:00 PM - 4:00 PM</td>
-    </tr>
-
-    <tr>
-        <td>Cafe Vista Breakfast Cafe</td>
-        <td>527 Monroe St, Hoboken, NJ 07030</td>
-        <td>8:00 AM - 12:00 PM</td>
-    </tr>
-
-    <tr>
-        <td>Cafe Tati</td>
-        <td>401 Bloomfield St, Hoboken, NJ 07030</td>
-        <td>7:30 AM - 10:00 AM & 5:00 PM - 8:00 PM</td>
-    </tr>
-
-    <tr>
-        <td>Cafexico</td>
-        <td>515 4th St, Hoboken, NJ 07030</td>
-        <td>8:00 AM - 11:00 AM & 4:00 PM - 6:00 PM</td>
-    </tr>
+<table id="cafe-table">
+    <thead>
+        <tr>
+            <th scope="col">Cafe Name</th>
+            <th scope="col">Location</th>
+            <th scope="col">Busy Hours</th>
+            <th scope="col">Favorite</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr data-cafe-id="hidden-grounds">
+            <td>Hidden Grounds Chai &amp; Coffee House</td>
+            <td>700 Garden St, Hoboken, NJ 07030</td>
+            <td>9:00 AM - 11:00 AM</td>
+            <td><button type="button" class="favorite-toggle" aria-pressed="false">♡ Add to Favorites</button></td>
+        </tr>
+        <tr data-cafe-id="black-rail">
+            <td>Black Rail Coffee</td>
+            <td>800 Jackson Street, Hoboken, NJ 07030</td>
+            <td>8:00 AM - 11:00 AM &amp; 2:00 PM - 4:00 PM</td>
+            <td><button type="button" class="favorite-toggle" aria-pressed="false">♡ Add to Favorites</button></td>
+        </tr>
+        <tr data-cafe-id="cafe-vista">
+            <td>Cafe Vista Breakfast Cafe</td>
+            <td>527 Monroe St, Hoboken, NJ 07030</td>
+            <td>8:00 AM - 12:00 PM</td>
+            <td><button type="button" class="favorite-toggle" aria-pressed="false">♡ Add to Favorites</button></td>
+        </tr>
+        <tr data-cafe-id="cafe-tati">
+            <td>Cafe Tati</td>
+            <td>401 Bloomfield St, Hoboken, NJ 07030</td>
+            <td>7:30 AM - 10:00 AM &amp; 5:00 PM - 8:00 PM</td>
+            <td><button type="button" class="favorite-toggle" aria-pressed="false">♡ Add to Favorites</button></td>
+        </tr>
+        <tr data-cafe-id="cafexico">
+            <td>Cafexico</td>
+            <td>515 4th St, Hoboken, NJ 07030</td>
+            <td>8:00 AM - 11:00 AM &amp; 4:00 PM - 6:00 PM</td>
+            <td><button type="button" class="favorite-toggle" aria-pressed="false">♡ Add to Favorites</button></td>
+        </tr>
+    </tbody>
 </table>
+<p id="favorite-status" aria-live="polite"></p>
 
 <hr>
 
