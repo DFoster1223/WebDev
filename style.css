@@ -176,3 +176,18 @@ img {
     overflow-x: auto;
   }
 }
+
+/* Favorite buttons */
+.favorite-toggle {
+  cursor: pointer;
+  padding: 0.4rem 0.65rem;
+  border: 1px solid #a9846a;
+  border-radius: 4px;
+  background-color: #fff;
+  color: #6b3e26;
+  font: inherit;
+}
+
+.favorite-toggle:hover {
+  background-color: #efe6da;
+}
