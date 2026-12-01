@@ -138,6 +138,7 @@ function initializeFavoritesPage() {
 
 initializeCafePage();
 initializeFavoritesPage();
+
 // Happy Hour Finder Form
 const happyHourForm = document.getElementById("happy-hour-form");
 
