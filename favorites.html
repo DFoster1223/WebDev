@@ -17,9 +17,21 @@
   <hr>
   
   <div>
-    <h2>Favorites</h2>
-    <p>Eventual implementation of favorites tab/page.</p>
-    <p>JS is hard, man.</p>
+    <h2>My Favorite Cafes</h2>
+    <p>Your saved cafes appear here. Use the heart button to remove a cafe from this list.</p>
+    <p id="favorites-empty">You have not favorited any cafes yet. Visit <a href="cafes.html">Browse Cafes</a> to add some!</p>
+    <table id="favorites-table" hidden>
+      <thead>
+        <tr>
+          <th scope="col">Cafe Name</th>
+          <th scope="col">Location</th>
+          <th scope="col">Busy Hours</th>
+          <th scope="col">Remove</th>
+        </tr>
+      </thead>
+      <tbody id="favorites-list"></tbody>
+    </table>
+    <p id="favorites-status" aria-live="polite"></p>
   </div>
 
   <hr>
