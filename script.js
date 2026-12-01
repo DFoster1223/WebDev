@@ -143,22 +143,39 @@ initializeFavoritesPage();
 const happyHourForm = document.getElementById("happy-hour-form");
 
 if (happyHourForm) {
-  happyHourForm.addEventListener("submit", function(event) {
-    event.preventDefault();
+    happyHourForm.addEventListener("submit", function(event) {
+        event.preventDefault();
 
-    const day = document.getElementById("day").value;
-    const result = document.getElementById("hh-result");
+        const day = document.getElementById("day").value;
+        const result = document.getElementById("hh-result");
 
-    const happyHours = {
-      Monday: "Dear Maud, The Madison Bar & Grill",
-      Tuesday: "Dear Maud, Belo Bar and Kitchen, The Madison Bar & Grill, With Love, Valentina",
-      Wednesday: "Dear Maud, Belo Bar and Kitchen, The Madison Bar & Grill, With Love, Valentina",
-      Thursday: "The LOLA, Dear Maud, Belo Bar and Kitchen, The Madison Bar & Grill, With Love, Valentina",
-      Friday: "The LOLA, Dear Maud, Belo Bar and Kitchen, The Madison Bar & Grill",
-      Saturday: "Belo Bar and Kitchen",
-      Sunday: "The LOLA, Belo Bar and Kitchen, With Love, Valentina"
-    };
+        const happyHours = {
+            Monday: "Dear Maud, The Madison Bar & Grill",
 
-    result.textContent = "Happy hour spots for " + day + ": " + happyHours[day];
-  });
+            Tuesday: "Dear Maud, Belo Bar and Kitchen, The Madison Bar & Grill, With Love, Valentina",
+
+            Wednesday: "Dear Maud, Belo Bar and Kitchen, The Madison Bar & Grill, With Love, Valentina",
+
+            Thursday: "The LOLA, Dear Maud, Belo Bar and Kitchen, The Madison Bar & Grill, With Love, Valentina",
+
+            Friday: "The LOLA, Dear Maud, Belo Bar and Kitchen, The Madison Bar & Grill",
+
+            Saturday: "Belo Bar and Kitchen",
+
+            Sunday: "The LOLA, Belo Bar and Kitchen, With Love, Valentina"
+        };
+
+        const additionalRestaurants = [
+            "Elysian Cafe",
+            "Grand Vin",
+            "Anthony David's",
+            "La Isla",
+            "Urban CoalHouse"
+        ];
+
+        result.textContent = "Happy hour spots for " + day + ": " 
+            + happyHours[day] 
+            + ". Additional restaurants to explore (specials and hours unconfirmed): " 
+            + additionalRestaurants.join(", ") + ".";
+    });
 }
