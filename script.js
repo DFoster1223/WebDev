@@ -173,10 +173,16 @@ if (happyHourForm) {
             "Urban CoalHouse"
         ];
 
-        result.textContent = "Happy hour spots for " + day + ": " 
-            + happyHours[day] 
-            + ". Additional restaurants to explore (specials and hours unconfirmed): " 
-            + additionalRestaurants.join(", ") + ".";
+        // Grand Vin is closed on Mondays
+        const openRestaurants = additionalRestaurants.filter(function(restaurant) {
+            return day !== "Monday" || restaurant !== "Grand Vin";
+        });
+
+        result.textContent = "Happy hour spots for " + day + ": "
+            + happyHours[day]
+            + ". Other restaurants open on " + day + ": "
+            + openRestaurants.join(", ")
+            + ". Check with these restaurants for happy hour specials.";
     });
 }
 
