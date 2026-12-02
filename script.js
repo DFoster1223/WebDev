@@ -179,3 +179,108 @@ if (happyHourForm) {
             + additionalRestaurants.join(", ") + ".";
     });
 }
+
+// Cafe search: text, time of day, and saved-only checkbox filter the table.
+function initializeCafeSearch() {
+    const form = document.getElementById("cafe-search-form");
+    const table = document.getElementById("cafe-table");
+    if (!form || !table) return;
+
+    const result = document.getElementById("cafe-search-result");
+    const rows = Array.from(table.querySelectorAll("tbody tr"));
+
+    const timeWindows = {
+        morning: [5 * 60, 12 * 60],
+        midday: [11 * 60, 14 * 60],
+        afternoon: [12 * 60, 17 * 60],
+        evening: [17 * 60, 21 * 60]
+    };
+
+    function parseClock(value) {
+        const match = value.trim().match(/^(\d{1,2}):(\d{2})\s*(AM|PM)$/i);
+        if (!match) return null;
+
+        let hours = Number(match[1]);
+        const minutes = Number(match[2]);
+        const meridiem = match[3].toUpperCase();
+        if (meridiem === "PM" && hours !== 12) hours += 12;
+        if (meridiem === "AM" && hours === 12) hours = 0;
+        return hours * 60 + minutes;
+    }
+
+    function busyHoursOverlap(hoursText, windowMinutes) {
+        const ranges = hoursText.split("&");
+        for (let i = 0; i < ranges.length; i++) {
+            const parts = ranges[i].split("-");
+            if (parts.length < 2) continue;
+
+            const start = parseClock(parts[0]);
+            const end = parseClock(parts[1]);
+            if (start === null || end === null) continue;
+            if (start < windowMinutes[1] && end > windowMinutes[0]) return true;
+        }
+        return false;
+    }
+
+    function showAllRows() {
+        rows.forEach(function(row) {
+            row.hidden = false;
+        });
+    }
+
+    function filterSummary(query, timeOfDay, favoritesOnly) {
+        const parts = [];
+        if (query) parts.push(query);
+        if (timeOfDay) parts.push(timeOfDay);
+        if (favoritesOnly) parts.push("saved cafes only");
+        return parts.join(", ");
+    }
+
+    form.addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        const query = document.getElementById("search").value.trim().toLowerCase();
+        const timeOfDay = document.getElementById("time-of-day").value;
+        const favoritesOnly = document.getElementById("favorites-only").checked;
+
+        if (!query && !timeOfDay && !favoritesOnly) {
+            showAllRows();
+            result.textContent = "Enter a cafe name, pick a time of day, or choose saved cafes.";
+            return;
+        }
+
+        const savedIds = getFavorites().map(function(cafe) {
+            return cafe.id;
+        });
+        let matchCount = 0;
+
+        rows.forEach(function(row) {
+            const name = row.cells[0].textContent.toLowerCase();
+            const address = row.cells[1].textContent.toLowerCase();
+            const hours = row.cells[2].textContent;
+            const nameMatches = !query || name.includes(query) || address.includes(query);
+            const timeMatches = !timeOfDay || busyHoursOverlap(hours, timeWindows[timeOfDay]);
+            const favoriteMatches = !favoritesOnly || savedIds.indexOf(row.dataset.cafeId) !== -1;
+            const matches = nameMatches && timeMatches && favoriteMatches;
+
+            row.hidden = !matches;
+            if (matches) matchCount += 1;
+        });
+
+        const summary = filterSummary(query, timeOfDay, favoritesOnly);
+        if (matchCount === 0) {
+            result.textContent = "No cafes match for " + summary + ".";
+        } else if (matchCount === 1) {
+            result.textContent = "1 cafe matches for " + summary + ".";
+        } else {
+            result.textContent = matchCount + " cafes match for " + summary + ".";
+        }
+    });
+
+    form.addEventListener("reset", function() {
+        showAllRows();
+        result.textContent = "Showing all cafes.";
+    });
+}
+
+initializeCafeSearch();

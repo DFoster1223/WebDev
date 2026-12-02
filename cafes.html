@@ -12,22 +12,40 @@
     <p>Lists cafes in Hoboken, including their locations and their busy hours!</p>
     <img id="dis-image" src="images/Tosti.jpg" alt="Tosti is on the right" width="500">
 
-<!-- This is the skeleton for the search bar- further use of JS is required.-->
 <div>
     <h2>Find a Cafe</h2>
 
-    <form action="cafes.html" method="get">
-        <label for="search">Search for a cafe:</label>
-
+    <form id="cafe-search-form" class="cafe-search-form" action="cafes.html" method="get">
+        <label for="search">Cafe name or street:</label>
         <input
             type="search"
             id="search"
             name="q"
-            placeholder="Search cafes, coffee, pastries..."
+            class="cafe-search-field"
+            placeholder="Try Rail, Washington, Garden..."
         >
 
-        <button type="submit">Search</button>
+        <label for="time-of-day">Estimated busy time:</label>
+        <select id="time-of-day" name="time" class="cafe-search-field">
+            <option value="">Any time</option>
+            <option value="morning">Morning (before noon)</option>
+            <option value="midday">Midday (11 AM – 2 PM)</option>
+            <option value="afternoon">Afternoon (noon – 5 PM)</option>
+            <option value="evening">Evening (after 5 PM)</option>
+        </select>
+
+        <label class="cafe-search-check" for="favorites-only">
+            <input type="checkbox" id="favorites-only" name="favorites-only">
+            Only show my saved cafes
+        </label>
+
+        <div class="cafe-search-actions">
+            <button type="submit">Search</button>
+            <button type="reset">Reset</button>
+        </div>
     </form>
+
+    <p id="cafe-search-result" aria-live="polite"></p>
 </div>
 
 <table id="cafe-table">

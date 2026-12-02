@@ -191,3 +191,57 @@ img {
 .favorite-toggle:hover {
   background-color: #efe6da;
 }
+
+/* Cafe search form */
+.cafe-search-form {
+  display: grid;
+  gap: 0.65rem;
+  justify-items: start;
+  margin-top: 0.75rem;
+}
+
+.cafe-search-form > label {
+  font-weight: bold;
+}
+
+.cafe-search-field {
+  width: min(100%, 24rem);
+  padding: 0.4rem 0.55rem;
+  font: inherit;
+  border: 1px solid #a9846a;
+  border-radius: 4px;
+  background-color: #fff;
+  color: #2b2118;
+}
+
+.cafe-search-check {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-weight: normal;
+}
+
+.cafe-search-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.cafe-search-actions button {
+  cursor: pointer;
+  padding: 0.4rem 0.75rem;
+  border: 1px solid #a9846a;
+  border-radius: 4px;
+  background-color: #fff;
+  color: #6b3e26;
+  font: inherit;
+}
+
+.cafe-search-actions button[type="submit"] {
+  background-color: #6b3e26;
+  color: #fff;
+}
+
+#cafe-search-result {
+  min-height: 1.5em;
+  font-weight: bold;
+}
